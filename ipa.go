@@ -120,31 +120,14 @@ func extractToPath(z *zip.ReadCloser, dir, name string) (string, error) {
 	}
 	defer f.Close()
 
-	ff, err := os.CreateTemp(dir, ".ipapatch-exec-*")
+	ff, err := os.CreateTemp(dir, filepath.Base(name))
 	if err != nil {
 		return "", err
 	}
-	output := ff.Name()
+	defer ff.Close()
 
-	cleanup := func() {
-		_ = ff.Close()
-		_ = os.Remove(output)
-	}
-
-	if err = ff.Chmod(0755); err != nil {
-		cleanup()
-		return "", err
-	}
-	if _, err = io.Copy(ff, f); err != nil {
-		cleanup()
-		return "", err
-	}
-	if err = ff.Close(); err != nil {
-		_ = os.Remove(output)
-		return "", err
-	}
-
-	return output, nil
+	_, err = io.Copy(ff, f)
+	return ff.Name(), nil
 }
 
 func appendFileToUpdater(ud *zip.Updater, path, zippedPath string) error {
