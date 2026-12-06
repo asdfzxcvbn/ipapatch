@@ -73,7 +73,9 @@ func findPlists(files []*zip.File, pluginsOnly bool) (plists []string, err error
 	plists = make([]string, 0, 10)
 
 	for _, f := range files {
-		if strings.Contains(f.Name, ".app/Watch") || strings.Contains(f.Name, ".app/WatchKit") || strings.Contains(f.Name, ".app/com.apple.WatchPlaceholder") {
+		// iirc all zip files DO have a trailing slash for directories
+		// Contains() -> HasSuffix() should also fix the watch app warning being printed multiple times (i think!)
+		if strings.HasSuffix(f.Name, ".app/Watch/") || strings.HasSuffix(f.Name, ".app/WatchKit/") || strings.HasSuffix(f.Name, ".app/com.apple.WatchPlaceholder/") {
 			logger.Infof("found watch app at '%s', you might want to remove that", filepath.Dir(f.Name))
 			continue
 		}
