@@ -129,7 +129,7 @@ func extractToPath(z *zip.ReadCloser, dir, name string) (string, error) {
 	defer ff.Close()
 
 	_, err = io.Copy(ff, f)
-	return ff.Name(), nil
+	return ff.Name(), err
 }
 
 func appendFileToUpdater(ud *zip.Updater, path, zippedPath string) error {
