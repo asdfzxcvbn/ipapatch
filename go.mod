@@ -1,6 +1,6 @@
-module github.com/asdfzxcvbn/ipapatch
+module github.com/asdfzxcvbn/ipapatch/v2
 
-go 1.24.3
+go 1.27.0
 
 require (
 	github.com/STARRY-S/zip v0.2.3
